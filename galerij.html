@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metro 2039 - Galerij</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/galerij.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="pagina-kop">
+
+            <div class="row nav">
+                <div class="col-4 logo">
+                    <a href="index.html">Metro 2039</a>
+                </div>
+                <div class="col-8 menu">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="informatie.html">Informatie</a></li>
+                        <li><a href="galerij.html" class="actief">Galerij</a></li>
+                        <li><a href="ontwikkelaars.html">Ontwikkelaars</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row kop-inhoud">
+                <div class="col-12 kop-tekst">
+                    <h1>Galerij</h1>
+                    <p>Beelden uit de wereld van Metro 2039</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row galerij-sectie">
+            <div class="col-12 galerij-blok">
+
+                <p class="galerij-intro">Klik op een afbeelding om hem groot te bekijken.</p>
+
+                <div class="galerij">
+
+                    <figure class="galerij-item">
+                        <img src="images/galerij/moskou.jpg" alt="Verwoeste flats in Moskou met een rood metrobord">
+                        <figcaption>De ruïnes van Moskou</figcaption>
+                    </figure>
+
+                    <figure class="galerij-item">
+                        <img src="images/galerij/wapenmaker.jpg" alt="Een wapenmaker laat een geweer zien in zijn werkplaats">
+                        <figcaption>De wapenmaker</figcaption>
+                    </figure>
+
+                    <figure class="galerij-item">
+                        <img src="images/galerij/wildernis.jpg" alt="Een kapotte brug boven een moeras bij zonsondergang">
+                        <figcaption>De wildernis</figcaption>
+                    </figure>
+
+                    <figure class="galerij-item">
+                        <img src="images/galerij/tunnels.jpg" alt="Een donkere metrotunnel met een wapen in beeld">
+                        <figcaption>De tunnels</figcaption>
+                    </figure>
+
+                    <figure class="galerij-item">
+                        <img src="images/galerij/wachter.jpg" alt="Een gevaarlijk monster in de verwoeste stad">
+                        <figcaption>De wachter</figcaption>
+                    </figure>
+
+                    <figure class="galerij-item">
+                        <img src="images/galerij/postkantoor.jpg" alt="Een verlaten straat met oude auto's bij het postkantoor">
+                        <figcaption>Het postkantoor</figcaption>
+                    </figure>
+
+                    <figure class="galerij-item">
+                        <img src="images/galerij/metrostation.jpg" alt="Mensen die samen leven in een metrostation">
+                        <figcaption>Het metrostation</figcaption>
+                    </figure>
+
+                    <figure class="galerij-item">
+                        <img src="images/galerij/gevecht.jpg" alt="Een gevecht in de nacht met vuur in het gras">
+                        <figcaption>Gevecht in de nacht</figcaption>
+                    </figure>
+
+                    <figure class="galerij-item">
+                        <img src="images/galerij/kamp.jpg" alt="Een kamp van overlevenden met wachttorens">
+                        <figcaption>Het kamp</figcaption>
+                    </figure>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row footer">
+            <div class="col-6">
+                <p>Metro 2039 promotiewebsite</p>
+            </div>
+            <div class="col-6 footer-rechts">
+                <p>Gemaakt door Illia en Milana</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-knop lightbox-sluit" id="lightbox-sluit" aria-label="Sluiten">&times;</button>
+        <button class="lightbox-knop lightbox-vorige" id="lightbox-vorige" aria-label="Vorige afbeelding">&#10094;</button>
+        <figure class="lightbox-inhoud">
+            <img id="lightbox-afbeelding" alt="">
+            <figcaption id="lightbox-tekst"></figcaption>
+        </figure>
+        <button class="lightbox-knop lightbox-volgende" id="lightbox-volgende" aria-label="Volgende afbeelding">&#10095;</button>
+    </div>
+
+    <script src="js/galerij.js"></script>
+
+</body>
+</html>
