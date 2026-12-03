@@ -238,6 +238,38 @@ a {
 	font-size: 20px;
 }
 
+.over {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 70px 40px;
+	gap: 30px;
+}
+
+.over-kaart {
+	flex-direction: column;
+	align-items: flex-start;
+	align-self: stretch;
+	gap: 18px;
+	padding: 35px;
+	border-top: 4px solid #c0392b;
+	border-radius: 6px;
+	background-color: #1b1b1b;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+}
+
+.over-kaart h2 {
+	font-size: 26px;
+	letter-spacing: 5px;
+	text-transform: uppercase;
+}
+
+.over-kaart p {
+	flex-grow: 1;
+	color: #bbbbbb;
+	line-height: 1.7;
+}
+
 @media (max-width: 768px) {
 	.row {
 		flex-wrap: wrap;
@@ -302,6 +334,14 @@ a {
 
 	.knop {
 		padding: 12px 20px;
+	}
+
+	.over {
+		padding: 40px 15px;
+	}
+
+	.over-kaart {
+		padding: 25px 20px;
 	}
 
 	.onderhoud-tekst h1 {
