@@ -1,0 +1,262 @@
+.menu a.actief {
+	color: #e8a33d;
+}
+
+.pagina-kop {
+	min-height: 55vh;
+	display: flex;
+	flex-direction: column;
+	background-color: #222222;
+	background-image: linear-gradient(rgba(0, 0, 0, 0.3), #111111), url("../images/banner-informatie.jpg");
+	background-size: cover;
+	background-position: center;
+}
+
+.kop-inhoud {
+	flex-grow: 1;
+}
+
+.kop-tekst {
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 12px;
+	padding-bottom: 30px;
+	text-align: center;
+}
+
+.kop-tekst h1 {
+	font-size: 60px;
+	letter-spacing: 12px;
+	text-transform: uppercase;
+	text-shadow: 2px 2px 15px #000000;
+}
+
+.kop-tekst p {
+	font-size: 18px;
+	font-weight: bold;
+	letter-spacing: 4px;
+	text-transform: uppercase;
+	color: #e8a33d;
+}
+
+.intro {
+	padding: 20px 40px 30px;
+}
+
+.intro-tekst {
+	justify-content: center;
+}
+
+.intro-tekst p {
+	max-width: 800px;
+	font-size: 24px;
+	font-style: italic;
+	line-height: 1.5;
+	text-align: center;
+}
+
+.blok {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 40px;
+	gap: 50px;
+}
+
+.blok-tekst {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 18px;
+}
+
+.blok-tekst h2,
+.sectie-titel {
+	font-size: 30px;
+	letter-spacing: 5px;
+	text-transform: uppercase;
+}
+
+.blok-tekst h2 {
+	padding-left: 15px;
+	border-left: 4px solid #c0392b;
+}
+
+.blok-tekst p {
+	color: #bbbbbb;
+	line-height: 1.7;
+}
+
+.blok-beeld img {
+	display: block;
+	width: 100%;
+	border-radius: 6px;
+	box-shadow: 0 5px 25px rgba(0, 0, 0, 0.7);
+}
+
+.info-sectie {
+	padding: 50px 40px;
+}
+
+.sectie-blok {
+	flex-direction: column;
+	gap: 30px;
+}
+
+.personages {
+	width: 100%;
+	max-width: 1100px;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 25px;
+}
+
+.personage {
+	overflow: hidden;
+	border-radius: 6px;
+	background-color: #1b1b1b;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+}
+
+.personage img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.personage-tekst {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 20px 25px 30px;
+}
+
+.personage-tekst h3 {
+	font-size: 22px;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+
+.personage-tekst p {
+	color: #bbbbbb;
+	line-height: 1.6;
+}
+
+.personage-tekst .rol {
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #e8a33d;
+}
+
+.specs {
+	width: 100%;
+	max-width: 1100px;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 2px;
+	overflow: hidden;
+	border-radius: 6px;
+	background-color: #2a2a2a;
+}
+
+.spec {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 18px 25px;
+	background-color: #1b1b1b;
+}
+
+.spec-naam {
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #999999;
+}
+
+.spec-waarde {
+	font-size: 18px;
+}
+
+.cta {
+	padding: 60px 40px 80px;
+}
+
+.cta-tekst {
+	flex-direction: column;
+	gap: 20px;
+	text-align: center;
+}
+
+.cta-tekst h2 {
+	font-size: 36px;
+	letter-spacing: 6px;
+	text-transform: uppercase;
+}
+
+.cta-tekst p {
+	color: #bbbbbb;
+}
+
+@media (max-width: 768px) {
+	.pagina-kop {
+		min-height: 45vh;
+	}
+
+	.kop-tekst h1 {
+		font-size: 44px;
+		letter-spacing: 8px;
+	}
+
+	.blok {
+		padding: 25px 20px;
+		gap: 25px;
+	}
+
+	.blok-beeld {
+		order: 2;
+	}
+
+	.personages,
+	.specs {
+		grid-template-columns: 1fr;
+	}
+
+	.info-sectie {
+		padding: 30px 20px;
+	}
+}
+
+@media (max-width: 576px) {
+	.kop-tekst h1 {
+		font-size: 30px;
+		letter-spacing: 5px;
+	}
+
+	.kop-tekst p {
+		font-size: 12px;
+		letter-spacing: 1px;
+	}
+
+	.intro {
+		padding: 10px 20px 10px;
+	}
+
+	.intro-tekst p {
+		font-size: 18px;
+	}
+
+	.blok-tekst h2,
+	.sectie-titel {
+		font-size: 22px;
+		letter-spacing: 3px;
+	}
+
+	.cta-tekst h2 {
+		font-size: 26px;
+		letter-spacing: 4px;
+	}
+}
