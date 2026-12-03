@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metro 2039 - FAQ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/faq.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="pagina-kop">
+
+            <div class="row nav">
+                <div class="col-4 logo">
+                    <a href="index.html">Metro 2039</a>
+                </div>
+                <div class="col-8 menu">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="informatie.html">Informatie</a></li>
+                        <li><a href="galerij.html">Galerij</a></li>
+                        <li><a href="ontwikkelaars.html">Ontwikkelaars</a></li>
+                        <li><a href="faq.html" class="actief">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row kop-inhoud">
+                <div class="col-12 kop-tekst">
+                    <h1>FAQ</h1>
+                    <p>Heb je een vraag over Metro 2039?</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row faq-sectie">
+            <div class="col-12 faq-blok">
+
+                <div class="vraag-kaart">
+
+                    <h2>Stel je vraag</h2>
+                    <p class="vraag-uitleg">Vul het formulier in. Wij beantwoorden je vraag zo snel mogelijk.</p>
+
+                    <p class="melding melding-fout" id="formulier-fout">Het vraagformulier kan momenteel niet worden geladen. Probeer het later opnieuw.</p>
+
+                    <form class="vraagformulier" id="vraagformulier" novalidate>
+
+                        <label for="naam">Naam</label>
+                        <input type="text" id="naam" name="naam" placeholder="Je naam">
+
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="naam@voorbeeld.nl">
+
+                        <label for="vraag">Vraag</label>
+                        <textarea id="vraag" name="vraag" rows="6" placeholder="Wat wil je weten over Metro 2039?"></textarea>
+
+                        <p class="melding verborgen" id="formulier-melding"></p>
+
+                        <button type="submit" class="knop">Versturen</button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row footer">
+            <div class="col-6">
+                <p>Metro 2039 promotiewebsite</p>
+            </div>
+            <div class="col-6 footer-rechts">
+                <p>Gemaakt door Illia en Milana</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/faq.js"></script>
+
+</body>
+</html>
