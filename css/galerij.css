@@ -59,20 +59,27 @@
 	max-width: 1200px;
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
+	align-items: start;
 	gap: 20px;
 }
 
 .galerij-item {
-	position: relative;
-	aspect-ratio: 16 / 9;
+	display: flex;
+	flex-direction: column;
 	overflow: hidden;
 	border-radius: 6px;
-	background-color: #222222;
+	background-color: #1b1b1b;
 	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+}
+
+.galerij-foto {
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background-color: #222222;
 	cursor: pointer;
 }
 
-.galerij-item img {
+.galerij-foto img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -80,32 +87,79 @@
 	transition: transform 0.4s;
 }
 
-.galerij-item figcaption {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	padding: 35px 15px 12px;
-	background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.9));
-	font-size: 14px;
-	font-weight: bold;
-	letter-spacing: 2px;
-	text-transform: uppercase;
-	transform: translateY(100%);
-	transition: transform 0.3s;
-}
-
-.galerij-item:hover img {
+.galerij-foto:hover img {
 	transform: scale(1.08);
 }
 
-.galerij-item:hover figcaption {
-	transform: translateY(0);
+.galerij-item figcaption {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 12px 15px;
+	border-top: 2px solid #c0392b;
+}
+
+.galerij-naam {
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+
+.download-knop {
+	flex-shrink: 0;
+	padding: 7px 14px;
+	border: 1px solid #555555;
+	border-radius: 4px;
+	background: none;
+	color: #eeeeee;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: border-color 0.2s, color 0.2s;
+}
+
+.download-knop::before {
+	content: "\2193  ";
+}
+
+.download-knop:hover {
+	border-color: #e8a33d;
+	color: #e8a33d;
+}
+
+.download-alles {
+	color: #eeeeee;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	cursor: pointer;
+}
+
+.download-fout {
+	margin: 0 15px 15px;
+	padding: 10px 12px;
+	border-left: 4px solid #c0392b;
+	border-radius: 4px;
+	background-color: rgba(192, 57, 43, 0.15);
+	font-size: 14px;
+	line-height: 1.4;
+	animation: verschijn 0.3s;
+}
+
+.verborgen {
+	display: none;
 }
 
 .galerij-item.niet-beschikbaar {
-	cursor: default;
 	box-shadow: none;
+}
+
+.niet-beschikbaar .galerij-foto {
+	cursor: default;
 }
 
 .placeholder {
@@ -248,7 +302,11 @@
 	}
 
 	.galerij-item figcaption {
-		transform: translateY(0);
+		padding: 10px 12px;
+	}
+
+	.download-alles {
+		width: 100%;
 	}
 
 	.lightbox {
