@@ -1,0 +1,330 @@
+.menu a.actief {
+	color: #e8a33d;
+}
+
+.pagina-kop {
+	min-height: 55vh;
+	display: flex;
+	flex-direction: column;
+	background-color: #222222;
+	background-image: linear-gradient(rgba(0, 0, 0, 0.3), #111111), url("../images/banner-galerij.jpg");
+	background-size: cover;
+	background-position: center 30%;
+}
+
+.kop-inhoud {
+	flex-grow: 1;
+}
+
+.kop-tekst {
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 12px;
+	padding-bottom: 30px;
+	text-align: center;
+}
+
+.kop-tekst h1 {
+	font-size: 60px;
+	letter-spacing: 12px;
+	text-transform: uppercase;
+	text-shadow: 2px 2px 15px #000000;
+}
+
+.kop-tekst p {
+	font-size: 18px;
+	font-weight: bold;
+	letter-spacing: 4px;
+	text-transform: uppercase;
+	color: #e8a33d;
+}
+
+.galerij-sectie {
+	padding: 20px 40px 70px;
+}
+
+.galerij-blok {
+	flex-direction: column;
+	gap: 30px;
+}
+
+.galerij-intro {
+	color: #999999;
+	letter-spacing: 1px;
+	text-align: center;
+}
+
+.galerij {
+	width: 100%;
+	max-width: 1200px;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	align-items: start;
+	gap: 20px;
+}
+
+.galerij-item {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: 6px;
+	background-color: #1b1b1b;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+}
+
+.galerij-foto {
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background-color: #222222;
+	cursor: pointer;
+}
+
+.galerij-foto img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.4s;
+}
+
+.galerij-foto:hover img {
+	transform: scale(1.08);
+}
+
+.galerij-item figcaption {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 12px 15px;
+	border-top: 2px solid #c0392b;
+}
+
+.galerij-naam {
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+
+.download-knop {
+	flex-shrink: 0;
+	padding: 7px 14px;
+	border: 1px solid #555555;
+	border-radius: 4px;
+	background: none;
+	color: #eeeeee;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: border-color 0.2s, color 0.2s;
+}
+
+.download-knop::before {
+	content: "\2193  ";
+}
+
+.download-knop:hover {
+	border-color: #e8a33d;
+	color: #e8a33d;
+}
+
+.download-alles {
+	color: #eeeeee;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	cursor: pointer;
+}
+
+.download-fout {
+	margin: 0 15px 15px;
+	padding: 10px 12px;
+	border-left: 4px solid #c0392b;
+	border-radius: 4px;
+	background-color: rgba(192, 57, 43, 0.15);
+	font-size: 14px;
+	line-height: 1.4;
+	animation: verschijn 0.3s;
+}
+
+.verborgen {
+	display: none;
+}
+
+.galerij-item.niet-beschikbaar {
+	box-shadow: none;
+}
+
+.niet-beschikbaar .galerij-foto {
+	cursor: default;
+}
+
+.placeholder {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	border: 2px dashed #555555;
+	border-radius: 6px;
+	background-color: #1b1b1b;
+	color: #999999;
+	text-align: center;
+}
+
+.lightbox {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 50px 90px;
+	background-color: rgba(0, 0, 0, 0.92);
+	z-index: 10;
+}
+
+.lightbox.open {
+	display: flex;
+	animation: verschijn 0.3s;
+}
+
+.lightbox-inhoud {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 15px;
+	max-width: 100%;
+	max-height: 100%;
+}
+
+.lightbox-inhoud img {
+	max-width: 100%;
+	max-height: 80vh;
+	border-radius: 4px;
+	box-shadow: 0 0 40px #000000;
+}
+
+.lightbox-inhoud figcaption {
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #e8a33d;
+	text-align: center;
+}
+
+.lightbox-knop {
+	position: absolute;
+	padding: 10px 15px;
+	border: none;
+	background: none;
+	color: #eeeeee;
+	font-size: 40px;
+	cursor: pointer;
+}
+
+.lightbox-knop:hover {
+	color: #e8a33d;
+}
+
+.lightbox-sluit {
+	top: 10px;
+	right: 20px;
+}
+
+.lightbox-vorige {
+	top: 50%;
+	left: 15px;
+	transform: translateY(-50%);
+}
+
+.lightbox-volgende {
+	top: 50%;
+	right: 15px;
+	transform: translateY(-50%);
+}
+
+@keyframes verschijn {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@media (max-width: 992px) {
+	.galerij {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 768px) {
+	.pagina-kop {
+		min-height: 45vh;
+	}
+
+	.kop-tekst h1 {
+		font-size: 44px;
+		letter-spacing: 8px;
+	}
+}
+
+@media (max-width: 576px) {
+	.kop-tekst h1 {
+		font-size: 34px;
+		letter-spacing: 6px;
+	}
+
+	.kop-tekst p {
+		font-size: 12px;
+		letter-spacing: 1px;
+	}
+
+	.galerij-intro {
+		font-size: 14px;
+	}
+
+	.galerij-sectie {
+		padding: 10px 15px 50px;
+	}
+
+	.galerij {
+		grid-template-columns: 1fr;
+		gap: 15px;
+	}
+
+	.galerij-item figcaption {
+		padding: 10px 12px;
+	}
+
+	.download-alles {
+		width: 100%;
+	}
+
+	.lightbox {
+		padding: 60px 10px;
+	}
+
+	.lightbox-vorige,
+	.lightbox-volgende {
+		top: auto;
+		bottom: 10px;
+		transform: none;
+	}
+
+	.lightbox-vorige {
+		left: 25%;
+	}
+
+	.lightbox-volgende {
+		right: 25%;
+	}
+}
