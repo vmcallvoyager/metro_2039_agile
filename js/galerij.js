@@ -2,6 +2,7 @@ const items = document.querySelectorAll(".galerij-item");
 const lightbox = document.querySelector("#lightbox");
 const groteAfbeelding = document.querySelector("#lightbox-afbeelding");
 const lightboxTekst = document.querySelector("#lightbox-tekst");
+const downloadAllesKnop = document.querySelector("#download-alles");
 
 let huidigeAfbeelding = 0;
 let startX = 0;
@@ -9,7 +10,7 @@ let startX = 0;
 function openAfbeelding(nummer) {
 	const item = items[nummer];
 	const afbeelding = item.querySelector("img");
-	const titel = item.querySelector("figcaption").textContent;
+	const titel = item.querySelector(".galerij-naam").textContent;
 
 	huidigeAfbeelding = nummer;
 	groteAfbeelding.src = afbeelding.src;
@@ -40,10 +41,40 @@ function andereAfbeelding(stap) {
 
 function toonPlaceholder(item) {
 	item.classList.add("niet-beschikbaar");
-	item.innerHTML = '<div class="placeholder">Deze afbeelding is momenteel niet beschikbaar.</div>';
+	item.querySelector(".galerij-foto").innerHTML = '<div class="placeholder">Deze afbeelding is momenteel niet beschikbaar.</div>';
+}
+
+function toonDownloadFout(item) {
+	item.querySelector(".download-fout").classList.remove("verborgen");
+}
+
+function downloadAfbeelding(item) {
+	if (item.classList.contains("niet-beschikbaar")) {
+		toonDownloadFout(item);
+		return;
+	}
+
+	const afbeelding = item.querySelector("img");
+	const link = document.createElement("a");
+
+	link.href = afbeelding.src;
+	link.download = "metro-2039-" + afbeelding.src.split("/").pop();
+	link.target = "_blank";
+	document.body.appendChild(link);
+	link.click();
+	link.remove();
+}
+
+function downloadAlles() {
+	items.forEach(function (item, nummer) {
+		setTimeout(function () {
+			downloadAfbeelding(item);
+		}, nummer * 400);
+	});
 }
 
 items.forEach(function (item, nummer) {
+	const foto = item.querySelector(".galerij-foto");
 	const afbeelding = item.querySelector("img");
 
 	if (afbeelding.complete && afbeelding.naturalWidth === 0) {
@@ -54,12 +85,18 @@ items.forEach(function (item, nummer) {
 		toonPlaceholder(item);
 	});
 
-	item.addEventListener("click", function () {
+	foto.addEventListener("click", function () {
 		if (!item.classList.contains("niet-beschikbaar")) {
 			openAfbeelding(nummer);
 		}
 	});
+
+	item.querySelector(".download-knop").addEventListener("click", function () {
+		downloadAfbeelding(item);
+	});
 });
+
+downloadAllesKnop.addEventListener("click", downloadAlles);
 
 document.querySelector("#lightbox-sluit").addEventListener("click", sluitAfbeelding);
 
