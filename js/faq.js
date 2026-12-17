@@ -1,6 +1,9 @@
 const formulier = document.querySelector("#vraagformulier");
 const foutmelding = document.querySelector("#formulier-fout");
 const melding = document.querySelector("#formulier-melding");
+const bevestiging = document.querySelector("#verzend-bevestiging");
+const verzendFout = document.querySelector("#verzend-fout");
+const verstuurKnop = document.querySelector("#verstuur-knop");
 
 function toonFoutmelding() {
 	if (formulier) {
@@ -26,8 +29,47 @@ function toonMelding(tekst, goed) {
 	}
 }
 
+function verbergMeldingen() {
+	melding.classList.add("verborgen");
+	bevestiging.classList.add("verborgen");
+	verzendFout.classList.add("verborgen");
+}
+
+function toonVerzendFout() {
+	verzendFout.classList.remove("verborgen");
+}
+
+function verstuurVraag(naam, email, vraag) {
+	verstuurKnop.disabled = true;
+	verstuurKnop.textContent = "Bezig met versturen...";
+
+	setTimeout(function () {
+		verstuurKnop.disabled = false;
+		verstuurKnop.textContent = "Versturen";
+
+		if (!navigator.onLine) {
+			toonVerzendFout();
+			return;
+		}
+
+		try {
+			const vragen = JSON.parse(localStorage.getItem("vragen")) || [];
+			vragen.push({ naam: naam, email: email, vraag: vraag });
+			localStorage.setItem("vragen", JSON.stringify(vragen));
+		} catch (fout) {
+			toonVerzendFout();
+			return;
+		}
+
+		bevestiging.textContent = "Bedankt " + naam + "! Je vraag is ontvangen. We sturen het antwoord naar " + email + ".";
+		bevestiging.classList.remove("verborgen");
+		formulier.reset();
+	}, 1000);
+}
+
 function controleerFormulier(event) {
 	event.preventDefault();
+	verbergMeldingen();
 
 	const naam = document.querySelector("#naam");
 	const email = document.querySelector("#email");
@@ -55,8 +97,7 @@ function controleerFormulier(event) {
 		return;
 	}
 
-	toonMelding("Bedankt " + naam.value.trim() + "! Je vraag is goed ingevuld.", true);
-	formulier.reset();
+	verstuurVraag(naam.value.trim(), email.value.trim(), vraag.value.trim());
 }
 
 if (formulier) {
